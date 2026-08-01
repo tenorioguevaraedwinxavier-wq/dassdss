@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📖 Devocional Teológico | ¿Por qué tentasteis al Espíritu Santo?</title>
+    <style>
+        :root {
+            --bg-primary: #0f0f1a;
+            --bg-secondary: #1a1a2e;
+            --bg-card: #16213e;
+            --bg-card-hover: #1a2744;
+            --gold: #d4a74a;
+            --gold-light: #e8c97a;
+            --gold-dark: #b8861e;
+            --text-primary: #e8e6e3;
+            --text-secondary: #b0aec0;
+            --text-muted: #8886a0;
+            --accent-red: #c0392b;
+            --accent-red-light: #e74c3c;
+            --accent-blue: #3a6ea5;
+            --accent-teal: #2ecc71;
+            --border-subtle: rgba(212, 167, 74, 0.2);
+            --border-gold: rgba(212, 167, 74, 0.5);
+            --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
+            --shadow-gold: 0 0 40px rgba(212, 167, 74, 0.15);
+            --font-heading: 'Georgia', 'Times New Roman', serif;
+            --font-body: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --transition-smooth: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+            --transition-bounce: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.75;
+            min-height: 100vh;
+            background-image:
+                radial-gradient(ellipse at 20% 10%, rgba(212, 167, 74, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 90%, rgba(212, 167, 74, 0.04) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(26, 26, 46, 0.8) 0%, var(--bg-primary) 70%);
+            background-attachment: fixed;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold-dark);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold);
+        }
+
+        /* ===== HEADER / HERO ===== */
+        .hero {
+            position: relative;
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(180deg, rgba(22, 33, 62, 0.95) 0%, rgba(15, 15, 26, 0.9) 100%);
+            border-bottom: 1px solid var(--border-gold);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(circle at 30% 20%, rgba(212, 167, 74, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 70% 80%, rgba(212, 167, 74, 0.05) 0%, transparent 40%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-icon {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            animation: floatIcon 3s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes floatIcon {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            color: var(--gold-light);
+            letter-spacing: -0.3px;
+            margin-bottom: 6px;
+            text-shadow: 0 2px 20px rgba(212, 167, 74, 0.25);
+        }
+
+        .hero .subtitle {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            font-style: italic;
+            margin-bottom: 6px;
+        }
+
+        .hero .verse-ref {
+            display: inline-block;
+            background: rgba(212, 167, 74, 0.1);
+            border: 1px solid var(--border-gold);
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            color: var(--gold-light);
+            letter-spacing: 0.5px;
+            margin-top: 8px;
+        }
+
+        .hero .key-verse {
+            margin-top: 18px;
+            padding: 16px 22px;
+            background: rgba(22, 33, 62, 0.7);
+            border-left: 4px solid var(--gold);
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            font-style: italic;
+            color: var(--text-primary);
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .key-verse strong {
+            color: var(--gold-light);
+        }
+
+        /* ===== NAVEGACIÓN RÁPIDA ===== */
+        .quick-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-subtle);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .quick-nav a {
+            display: inline-block;
+            padding: 7px 15px;
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            border: 1px solid transparent;
+            transition: var(--transition-smooth);
+            white-space: nowrap;
+        }
+
+        .quick-nav a:hover,
+        .quick-nav a:focus {
+            background: var(--bg-card-hover);
+            color: var(--gold-light);
+            border-color: var(--border-gold);
+            box-shadow: 0 0 18px rgba(212, 167, 74, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .quick-nav a:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 2px;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 30px 20px 50px;
+        }
+
+        .section {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 30px 28px;
+            margin-bottom: 22px;
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-card);
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--gold-dark), transparent);
+            border-radius: 4px 0 0 4px;
+            opacity: 0.7;
+        }
+
+        .section:hover {
+            box-shadow: var(--shadow-card), var(--shadow-gold);
+            border-color: var(--border-gold);
+            transform: translateY(-2px);
+        }
+
+        .section h2 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--gold-light);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h2 .emoji {
+            font-size: 1.5rem;
+        }
+
+        .section p {
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .section .highlight-box {
+            background: rgba(212, 167, 74, 0.07);
+            border: 1px dashed var(--border-gold);
+            border-radius: var(--radius-sm);
+            padding: 14px 18px;
+            margin: 14px 0;
+            font-style: italic;
+            color: var(--text-primary);
+        }
+
+        .section blockquote {
+            border-left: 3px solid var(--accent-red-light);
+            padding: 10px 18px;
+            margin: 12px 0;
+            background: rgba(192, 57, 43, 0.06);
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            font-style: italic;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+
+        .reflexion-tag {
+            display: inline-block;
+            background: rgba(212, 167, 74, 0.15);
+            color: var(--gold-light);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            margin-top: 6px;
+        }
+
+        .warning-badge {
+            display: inline-block;
+            background: rgba(192, 57, 43, 0.2);
+            color: #e8a09a;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        /* ===== APLICACIONES ===== */
+        .aplicaciones-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .aplicacion-card {
+            background: rgba(22, 33, 62, 0.6);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 18px 16px;
+            text-align: center;
+            transition: var(--transition-bounce);
+            cursor: default;
+        }
+
+        .aplicacion-card:hover {
+            border-color: var(--border-gold);
+            background: rgba(22, 33, 62, 0.9);
+            box-shadow: 0 0 24px rgba(212, 167, 74, 0.15);
+            transform: translateY(-4px) scale(1.02);
+        }
+
+        .aplicacion-card .check-icon {
+            font-size: 1.6rem;
+            color: var(--accent-teal);
+            margin-bottom: 6px;
+        }
+
+        .aplicacion-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        /* ===== REFLEXIÓN FINAL ===== */
+        .final-reflection {
+            background: linear-gradient(135deg, rgba(22, 33, 62, 0.95), rgba(15, 15, 26, 0.95));
+            border: 2px solid var(--border-gold);
+            border-radius: var(--radius-lg);
+            padding: 32px 28px;
+            text-align: center;
+            box-shadow: var(--shadow-card), var(--shadow-gold);
+        }
+
+        .final-reflection h2 {
+            font-family: var(--font-heading);
+            color: var(--gold-light);
+            font-size: 1.6rem;
+            margin-bottom: 14px;
+        }
+
+        .final-reflection p {
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin: 0 auto 8px;
+            font-size: 1.02rem;
+        }
+
+        .signature {
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-subtle);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        .signature strong {
+            color: var(--gold-light);
+            font-size: 1rem;
+        }
+
+        /* ===== BACK TO TOP ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            background: var(--bg-card);
+            border: 2px solid var(--border-gold);
+            border-radius: 50%;
+            color: var(--gold-light);
+            font-size: 1.4rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: var(--transition-bounce);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background: var(--gold-dark);
+            color: #fff;
+            border-color: var(--gold-light);
+            box-shadow: 0 0 30px rgba(212, 167, 74, 0.4);
+            transform: translateY(-5px) scale(1.08);
+        }
+
+        .back-to-top:focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 3px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 600px) {
+            .hero {
+                padding: 40px 16px 28px;
+            }
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+            .section {
+                padding: 20px 16px;
+                border-radius: var(--radius-md);
+            }
+            .quick-nav {
+                gap: 5px;
+                padding: 10px 12px;
+            }
+            .quick-nav a {
+                padding: 5px 10px;
+                font-size: 0.75rem;
+            }
+            .back-to-top {
+                bottom: 20px;
+                right: 16px;
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+            .aplicaciones-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== FOCUS VISIBLE PARA ACCESIBILIDAD ===== */
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--gold-light);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== HERO ==================== -->
+    <header class="hero" id="top">
+        <div class="hero-content">
+            <span class="hero-icon">📖</span>
+            <h1>Devocional Teológico</h1>
+            <p class="subtitle">¿Por qué tentasteis al Espíritu Santo?</p>
+            <span class="verse-ref">Hechos 5:1-11</span>
+            <div class="key-verse">
+                "¿Por qué llenó Satanás tu corazón para que mintieses al <strong>Espíritu Santo</strong>...?<br>No has mentido a los hombres, sino a <strong>Dios</strong>."<br>
+                <small style="color: #b0aec0;">— Hechos 5:3-4</small>
+            </div>
+            <p style="color: var(--text-secondary); margin-top: 12px; font-size: 0.95rem;">
+                Lo que Ananías y Safira nos enseñan sobre la santidad de Dios en la era del Evangelio.
+            </p>
+        </div>
+    </header>
+
+    <!-- ==================== NAVEGACIÓN RÁPIDA ==================== -->
+    <nav class="quick-nav" aria-label="Navegación rápida del devocional">
+        <a href="#intro">🌿 Introducción</a>
+        <a href="#punto1">❤️ Punto 1</a>
+        <a href="#punto2">🎭 Punto 2</a>
+        <a href="#punto3">🔥 Punto 3</a>
+        <a href="#punto4">⚠️ Punto 4</a>
+        <a href="#punto5">🕊️ Punto 5</a>
+        <a href="#punto6">🏛️ Punto 6</a>
+        <a href="#punto7">👀 Punto 7</a>
+        <a href="#punto8">🚨 Punto 8</a>
+        <a href="#punto9">📖 Punto 9</a>
+        <a href="#aplicaciones">✅ Aplicaciones</a>
+        <a href="#reflexion-final">🙏 Reflexión</a>
+    </nav>
+
+    <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
+    <main class="main-container">
+
+        <!-- Introducción -->
+        <article class="section" id="intro">
+            <h2><span class="emoji">🌿</span> Introducción</h2>
+            <p>
+                Muchas personas leen la historia de Ananías y Safira y se preguntan:
+                <strong style="color: var(--gold-light);">¿Por qué un juicio tan severo en el Nuevo Testamento, donde se predica la gracia?</strong>
+            </p>
+            <p>
+                La respuesta está en comprender que <span class="reflexion-tag">la gracia no elimina la santidad de Dios</span>.
+                La iglesia acababa de nacer, el Espíritu Santo había descendido en Pentecostés y Dios estaba estableciendo un pueblo santo para Su gloria. Lo ocurrido no fue simplemente un problema de dinero, sino un ataque directo contra la santidad de Dios y la pureza de la iglesia.
+            </p>
+        </article>
+
+        <!-- Punto 1 -->
+        <article class="section" id="punto1">
+            <h2><span class="emoji">❤️</span> 1. No fue un pecado por quedarse con el dinero</h2>
+            <p><span style="font-size: 1.3rem;">💰</span> El problema nunca fue la cantidad, sino la <strong style="color: var(--gold-light);">mentira</strong>.</p>
+            <blockquote>
+                "¿No se te quedaba a ti? ¿Y vendido, no estaba en tu poder?" <br><small>— Hechos 5:4</small>
+            </blockquote>
+            <p>Ellos eran libres de dar poco, mucho o nada. Lo que hicieron fue <span class="warning-badge">aparentar una consagración que realmente no tenían</span>.</p>
+            <div class="highlight-box">
+                <strong>Reflexión:</strong> Dios nunca exige que aparentemos una espiritualidad superior a la que vivimos.
+            </div>
+        </article>
+
+        <!-- Punto 2 -->
+        <article class="section" id="punto2">
+            <h2><span class="emoji">🎭</span> 2. La hipocresía fue el verdadero pecado</h2>
+            <p>Ananías y Safira querían el <strong style="color: var(--gold-light);">reconocimiento</strong> que recibían los creyentes generosos, pero sin hacer el mismo sacrificio. Querían la apariencia de santidad sin el costo de la obediencia.</p>
+            <blockquote>
+                "Guardaos de la levadura de los fariseos, que es la hipocresía." <br><small>— Lucas 12:1</small>
+            </blockquote>
+            <div class="highlight-box">
+                <strong>Reflexión:</strong> La apariencia puede engañar a las personas, pero jamás al Señor.
+            </div>
+        </article>
+
+        <!-- Punto 3 -->
+        <article class="section" id="punto3">
+            <h2><span class="emoji">🔥</span> 3. Mintieron al Espíritu Santo</h2>
+            <p>Pedro no dijo solamente que mintieron a la iglesia. Dijo algo mucho más profundo:</p>
+            <p style="font-size: 1.1rem; color: var(--gold-light); font-weight: 600;">"¿Por qué tentasteis al Espíritu Santo?"</p>
+            <p>Esto demuestra una verdad doctrinal importante:</p>
+            <p style="text-align: center; font-size: 1.05rem; color: #fff;">
+                El Espíritu Santo <strong>no es una fuerza impersonal</strong>.<br>
+                Es <strong style="color: var(--gold-light);">Dios mismo</strong> habitando en medio de Su iglesia.
+            </p>
+            <p>Mentir delante de la congregación fue considerado por Dios como mentir directamente a Él.</p>
+        </article>
+
+        <!-- Punto 4 -->
+        <article class="section" id="punto4">
+            <h2><span class="emoji">⚠️</span> 4. ¿Qué significa tentar al Espíritu Santo?</h2>
+            <p><em>"Tentar"</em> significa <strong>desafiar, poner a prueba</strong> o actuar como si Dios no viera ni conociera el corazón.</p>
+            <p>Fue como decir: <span class="warning-badge">"Podemos engañar a la iglesia y Dios no hará nada."</span></p>
+            <p>Pensaron que podían ocultar la verdad. Pero Dios conoce:</p>
+            <ul style="color: var(--text-secondary); padding-left: 20px; margin: 8px 0;">
+                <li>los pensamientos</li>
+                <li>las intenciones</li>
+                <li>las motivaciones</li>
+                <li>el corazón</li>
+            </ul>
+        </article>
+
+        <!-- Punto 5 -->
+        <article class="section" id="punto5">
+            <h2><span class="emoji">🕊️</span> 5. La era del Evangelio no disminuye la santidad de Dios</h2>
+            <p>Muchos creen que el Antiguo Testamento muestra juicio y el Nuevo solamente amor. Pero <strong style="color: var(--gold-light);">la cruz demuestra ambas cosas</strong>.</p>
+            <p style="text-align: center; font-size: 1.1rem;">
+                ✝️ la justicia perfecta de Dios &nbsp;|&nbsp; ❤️ el amor perfecto de Dios
+            </p>
+            <p>La iglesia vive bajo la gracia, pero nunca debe usar la gracia como licencia para pecar.</p>
+            <blockquote>
+                "Sed santos, porque yo soy santo." <br><small>— 1 Pedro 1:16</small>
+            </blockquote>
+        </article>
+
+        <!-- Punto 6 -->
+        <article class="section" id="punto6">
+            <h2><span class="emoji">🏛️</span> 6. Dios protegía la pureza de la iglesia naciente</h2>
+            <p>Así como Nadab y Abiú fueron juzgados al comenzar el sacerdocio <small>(Levítico 10)</small>, y Uza al tratar irreverentemente el arca <small>(2 Samuel 6)</small>, Dios actuó con severidad al inicio de una nueva etapa redentora para dejar claro que <strong style="color: var(--gold-light);">Su presencia no debía tratarse con ligereza</strong>.</p>
+            <p>La disciplina mostró que la iglesia pertenece a Cristo y debe reflejar Su santidad.</p>
+        </article>
+
+        <!-- Punto 7 -->
+        <article class="section" id="punto7">
+            <h2><span class="emoji">👀</span> 7. Dios mira el corazón antes que las obras</h2>
+            <p>Podemos impresionar a las personas con actividades religiosas. Pero Dios examina:</p>
+            <p style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 10px 0;">
+                <span style="background: rgba(212,167,74,0.12); padding: 5px 12px; border-radius: 18px; font-size: 0.9rem;">❤️ las motivaciones</span>
+                <span style="background: rgba(212,167,74,0.12); padding: 5px 12px; border-radius: 18px; font-size: 0.9rem;">❤️ la sinceridad</span>
+                <span style="background: rgba(212,167,74,0.12); padding: 5px 12px; border-radius: 18px; font-size: 0.9rem;">❤️ la integridad</span>
+                <span style="background: rgba(212,167,74,0.12); padding: 5px 12px; border-radius: 18px; font-size: 0.9rem;">❤️ el temor reverente</span>
+            </p>
+            <p>No basta con hacer buenas obras; <strong style="color: var(--gold-light);">Dios desea un corazón verdadero</strong>.</p>
+        </article>
+
+        <!-- Punto 8 -->
+        <article class="section" id="punto8">
+            <h2><span class="emoji">🚨</span> 8. El peligro de vivir una doble vida</h2>
+            <p>Ananías y Safira enseñan que existe un enorme peligro cuando <span class="warning-badge">la apariencia reemplaza la comunión genuina con Dios</span>.</p>
+            <p>Una vida dividida termina endureciendo la conciencia. El creyente está llamado a caminar en la luz.</p>
+            <blockquote>
+                "Si andamos en luz... tenemos comunión unos con otros." <br><small>— 1 Juan 1:7</small>
+            </blockquote>
+        </article>
+
+        <!-- Punto 9 -->
+        <article class="section" id="punto9">
+            <h2><span class="emoji">📖</span> 9. El temor de Dios produce una iglesia saludable</h2>
+            <p>Después del juicio, Lucas escribe:</p>
+            <blockquote>
+                "Y vino gran temor sobre toda la iglesia." <br><small>— Hechos 5:11</small>
+            </blockquote>
+            <p>No fue un miedo irracional. Fue <strong style="color: var(--gold-light);">reverencia</strong>. Fue reconocer que Dios sigue siendo santo.</p>
+            <div class="highlight-box">
+                Una iglesia que pierde el temor de Dios termina adaptándose al pecado.
+            </div>
+        </article>
+
+        <!-- Aplicaciones -->
+        <article class="section" id="aplicaciones">
+            <h2><span class="emoji">✨</span> Aplicaciones para nuestra vida</h2>
+            <div class="aplicaciones-grid">
+                <div class="aplicacion-card">
+                    <div class="check-icon">✅</div>
+                    <p>Dios conoce nuestras verdaderas intenciones.</p>
+                </div>
+                <div class="aplicacion-card">
+                    <div class="check-icon">✅</div>
+                    <p>La hipocresía espiritual siempre termina siendo descubierta.</p>
+                </div>
+                <div class="aplicacion-card">
+                    <div class="check-icon">✅</div>
+                    <p>La gracia nunca debe convertirse en excusa para pecar.</p>
+                </div>
+                <div class="aplicacion-card">
+                    <div class="check-icon">✅</div>
+                    <p>El Espíritu Santo merece honra, reverencia y obediencia.</p>
+                </div>
+                <div class="aplicacion-card">
+                    <div class="check-icon">✅</div>
+                    <p>La integridad vale más que la apariencia religiosa.</p>
+                </div>
+                <div class="aplicacion-card">
+                    <div class="check-icon">✅</div>
+                    <p>Dios busca corazones sinceros antes que actos impresionantes.</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- Reflexión Final -->
+        <article class="final-reflection" id="reflexion-final">
+            <h2>🙏 Reflexión final</h2>
+            <p>
+                Ananías y Safira no fueron juzgados por dar poco, sino por intentar construir una reputación espiritual basada en el engaño. La iglesia de Cristo debe ser un lugar donde reine la verdad, porque el Espíritu Santo habita en ella. La gracia nos invita a acercarnos con confianza, pero también con un corazón íntegro y reverente. Quien vive en la luz no necesita aparentar lo que no es, porque sabe que Dios ama la sinceridad y transforma a quienes se rinden a Él.
+            </p>
+            <div class="signature">
+                <strong>✍🏿👨🏿‍✈️ Pastor Romel Tenorio M.</strong><br>
+                🫶🏿 Líder del Ministerio Cristiano Internacional<br>
+                Policías 🚔 de Jesucristo Rey 🫂👑 y Salvador<br>
+                <span style="color: var(--accent-red-light);">amén ❤️</span>
+            </div>
+        </article>
+
+    </main>
+
+    <!-- ==================== BOTÓN VOLVER ARRIBA ==================== -->
+    <button class="back-to-top" id="backToTop" title="Volver al inicio" aria-label="Volver al inicio de la página">
+        ↑
+    </button>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        (function() {
+            'use strict';
+
+            const backToTopBtn = document.getElementById('backToTop');
+
+            // Mostrar / ocultar botón según scroll
+            function handleScroll() {
+                if (window.scrollY > 500) {
+                    backToTopBtn.classList.add('visible');
+                } else {
+                    backToTopBtn.classList.remove('visible');
+                }
+            }
+
+            // Scroll suave al inicio
+            function scrollToTop() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }
+
+            // Event listeners
+            window.addEventListener('scroll', handleScroll, { passive: true });
+            backToTopBtn.addEventListener('click', scrollToTop);
+
+            // Inicializar estado
+            handleScroll();
+
+            // Intersection Observer para animar secciones al entrar
+            const sections = document.querySelectorAll('.section, .final-reflection');
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px 0px -40px 0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(section);
+                // Pequeño retraso para que la animación se aprecie
+                setTimeout(() => {
+                    if (section.getBoundingClientRect().top < window.innerHeight) {
+                        section.style.opacity = '1';
+                        section.style.transform = 'translateY(0)';
+                    }
+                }, 150);
+            });
+
+            console.log('📖 Devocional Teológico cargado correctamente.');
+            console.log('✍🏿👨🏿‍✈️ Pastor Romel Tenorio M. - Ministerio Policías de Jesucristo Rey 🫂👑');
+        })();
+    </script>
+
+</body>
+</html>
